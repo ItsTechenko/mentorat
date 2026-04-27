@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrat de Mentorat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #0a0a0a 100%);
+            color: #d4af37;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 60px 40px;
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page::before,
+        .page::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            height: 1px;
+            left: 10%;
+            right: 10%;
+        }
+
+        .page::before {
+            top: 30px;
+        }
+
+        .page::after {
+            bottom: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8); }
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #8b0000;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b0000, transparent);
+        }
+
+        .intro-text {
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(139, 0, 0, 0.1);
+            border-left: 3px solid #8b0000;
+            border-right: 3px solid #8b0000;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .article {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .article:hover::before {
+            left: 100%;
+        }
+
+        .article:hover {
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            transform: translateX(5px);
+        }
+
+        .article-number {
+            font-weight: bold;
+            color: #8b0000;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .article-content {
+            line-height: 1.8;
+            color: #d4af37;
+            padding-left: 20px;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-size: 1.4em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            text-align: center;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #8b0000, #5a0000);
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 15px 40px;
+            font-size: 1em;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-family: 'Georgia', serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .nav-btn:hover {
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            color: #d4af37;
+            font-size: 1em;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+        }
+
+        .signature-section {
+            margin-top: 80px;
+            padding: 40px;
+            background: rgba(139, 0, 0, 0.1);
+            border: 2px solid #8b0000;
+            border-radius: 10px;
+        }
+
+        .signature-line {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .signature-label {
+            color: #8b0000;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .date-info {
+            text-align: center;
+            margin-top: 40px;
+            font-style: italic;
+            color: #d4af37;
+            font-size: 1.1em;
+        }
+
+        .chain {
+            position: fixed;
+            top: 0;
+            left: 20px;
+            width: 3px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                #d4af37,
+                #d4af37 20px,
+                transparent 20px,
+                transparent 30px
+            );
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chain.right {
+            left: auto;
+            right: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+            
+            .navigation {
+                bottom: 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chain"></div>
+    <div class="chain right"></div>
+    <div class="page-indicator" id="pageIndicator">Page 1 / 7</div>
+
+    <div class="container">
+        <!-- Page 1: Titre et Introduction -->
+        <div class="page active" id="page1">
+            <h1>Contrat de Mentorat</h1>
+            <div class="intro-text">
+                "Ce contrat établit un cadre de mentorat professionnel entre deux personnes consentantes dans le but de favoriser le développement personnel et professionnel du mentoré. Il définit les attentes, responsabilités et limites de chaque partie afin d'assurer une relation de mentorat productive et respectueuse."
+            </div>
+        </div>
+
+        <!-- Page 2: Principes Fondamentaux -->
+        <div class="page" id="page2">
+            <h2>Principes Fondamentaux</h2>
+
+            <div class="article">
+                <div class="article-number">1.1 — Nature de la Relation</div>
+                <div class="article-content">
+                    Ce contrat établit une relation de mentorat basée sur le respect mutuel, la confiance et l'engagement vers le développement professionnel et personnel du mentoré.
+                </div>
+            </div>
+            
+            <div class="article">
+                <div class="article-number">1.2 — Confidentialité</div>
+                <div class="article-content">
+                    Toutes les discussions, informations partagées et échanges entre le mentor et le mentoré restent strictement confidentiels, sauf accord mutuel pour partager certaines informations.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">1.3 — Honnêteté et Transparence</div>
+                <div class="article-content">
+                    Les deux parties s'engagent à communiquer de manière honnête et transparente. Aucun mensonge ou dissimulation volontaire n'est toléré.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">1.4 — Modification du Contrat</div>
+                <div class="article-content">
+                    Ce contrat peut être modifié à tout moment par accord mutuel des deux parties. Toute modification doit être documentée et signée.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">1.5 — Durée et Renouvellement</div>
+                <div class="article-content">
+                    La durée de ce mentorat est établie par accord mutuel. Les deux parties peuvent décider de reconduire ou de terminer la relation de mentorat à tout moment.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">1.6 — Respect Mutuel</div>
+                <div class="article-content">
+                    Le respect mutuel est la base de cette relation. Tout manque de respect, moquerie ou comportement inapproprié n'est pas toléré.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">1.7 — Limites Personnelles</div>
+                <div class="article-content">
+                    Les limites personnelles, émotionnelles et professionnelles de chaque partie doivent être respectées en toutes circonstances.
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Objectifs et Engagements -->
+        <div class="page" id="page3">
+            <h2>Objectifs et Engagements</h2>
+
+            <div class="article">
+                <div class="article-number">2.1 — Objectifs du Mentorat</div>
+                <div class="article-content">
+                    Les objectifs spécifiques du mentorat sont définis conjointement et peuvent inclure : développement de compétences professionnelles, orientation de carrière, développement personnel, acquisition de connaissances techniques, ou tout autre objectif convenu.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">2.2 — Fréquence des Rencontres</div>
+                <div class="article-content">
+                    Les sessions de mentorat auront lieu selon une fréquence établie d'un commun accord (hebdomadaire, bimensuelle, mensuelle). Toute modification doit être communiquée à l'avance.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">2.3 — Communication Continue</div>
+                <div class="article-content">
+                    En dehors des sessions formelles, les deux parties peuvent communiquer selon les modalités convenues (email, messagerie, appels). Le mentor s'efforce de répondre dans un délai raisonnable.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">2.4 — Exclusivité et Autres Mentors</div>
+                <div class="article-content">
+                    Le mentoré est libre de consulter d'autres mentors ou conseillers. Cependant, il est encouragé à en informer le mentor pour assurer une cohérence dans le développement.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">2.5 — Évaluation des Progrès</div>
+                <div class="article-content">
+                    Des points réguliers seront effectués pour évaluer les progrès réalisés et ajuster les objectifs si nécessaire.
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Responsabilités du Mentoré -->
+        <div class="page" id="page4">
+            <h2>Responsabilités du Mentoré</h2>
+
+            <div class="article">
+                <div class="article-number">3.1 — Engagement Actif</div>
+                <div class="article-content">
+                    Le mentoré s'engage à participer activement aux sessions de mentorat, à préparer les rencontres et à suivre les recommandations convenues.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.2 — Communication Ouverte</div>
+                <div class="article-content">
+                    Le mentoré doit partager ouvertement ses défis, préoccupations, questions et progrès avec le mentor.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.3 — Ponctualité et Présence</div>
+                <div class="article-content">
+                    Le mentoré s'engage à être ponctuel aux sessions prévues. En cas d'absence, il doit prévenir le mentor à l'avance.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.4 — Mise en Pratique</div>
+                <div class="article-content">
+                    Le mentoré s'engage à appliquer les conseils et recommandations du mentor dans la mesure du possible, et à fournir un retour sur leur mise en œuvre.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.5 — Feedback Constructif</div>
+                <div class="article-content">
+                    Le mentoré doit fournir un feedback honnête sur la relation de mentorat pour permettre son amélioration continue.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.6 — Autonomie et Initiative</div>
+                <div class="article-content">
+                    Le mentoré doit faire preuve d'initiative dans son propre développement et ne pas attendre passivement que le mentor lui fournisse toutes les réponses.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.7 — Respect du Temps</div>
+                <div class="article-content">
+                    Le mentoré reconnaît que le temps du mentor est précieux et s'engage à l'utiliser efficacement durant les sessions.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">3.8 — Partage des Difficultés</div>
+                <div class="article-content">
+                    Le mentoré s'engage à communiquer immédiatement tout élément qui pourrait entraver son développement ou affecter la relation de mentorat.
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Responsabilités du Mentor -->
+        <div class="page" id="page5">
+            <h2>Responsabilités du Mentor</h2>
+
+            <div class="article">
+                <div class="article-number">4.1 — Guidance Bienveillante</div>
+                <div class="article-content">
+                    Le mentor s'engage à fournir des conseils, un soutien et une guidance constructive dans le meilleur intérêt du développement du mentoré.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.2 — Disponibilité</div>
+                <div class="article-content">
+                    Le mentor s'engage à être disponible selon les modalités convenues et à respecter les rendez-vous programmés.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.3 — Écoute Active</div>
+                <div class="article-content">
+                    Le mentor doit écouter attentivement le mentoré, comprendre ses besoins et adapter son accompagnement en conséquence.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.4 — Partage d'Expérience</div>
+                <div class="article-content">
+                    Le mentor partage son expérience, ses connaissances et son réseau professionnel pour soutenir le développement du mentoré.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.5 — Objectivité</div>
+                <div class="article-content">
+                    Le mentor maintient une perspective objective et fournit des conseils basés sur l'intérêt du mentoré, pas sur ses propres préférences.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.6 — Encouragement</div>
+                <div class="article-content">
+                    Le mentor encourage le mentoré dans ses efforts, célèbre ses réussites et le soutient dans les moments de difficulté.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.7 — Feedback Constructif</div>
+                <div class="article-content">
+                    Le mentor fournit un feedback honnête mais constructif, en soulignant les points d'amélioration tout en valorisant les progrès.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.8 — Respect des Limites</div>
+                <div class="article-content">
+                    Le mentor respecte les limites personnelles et professionnelles du mentoré et ne dépasse pas le cadre de la relation de mentorat.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">4.9 — Adaptabilité</div>
+                <div class="article-content">
+                    Le mentor adapte son style de mentorat aux besoins, à la personnalité et au rythme d'apprentissage du mentoré.
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Pratiques et Rituels du Mentorat -->
+        <div class="page" id="page6">
+            <h2>Pratiques et Rituels</h2>
+
+            <div class="section-title">— Sessions de Mentorat —</div>
+
+            <div class="article">
+                <div class="article-number">5.1 — Préparation des Sessions</div>
+                <div class="article-content">
+                    Avant chaque session, le mentoré prépare un ordre du jour incluant les sujets à discuter, les questions à poser et les progrès réalisés depuis la dernière rencontre.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">5.2 — Journal de Développement</div>
+                <div class="article-content">
+                    Le mentoré tient un journal de développement documentant ses réflexions, apprentissages et actions entreprises suite aux sessions de mentorat.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">5.3 — Plan d'Action</div>
+                <div class="article-content">
+                    À la fin de chaque session, un plan d'action clair est établi avec des objectifs mesurables et des échéances définies.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">5.4 — Suivi des Progrès</div>
+                <div class="article-content">
+                    Le mentoré communique régulièrement ses progrès sur les actions convenues, même en dehors des sessions formelles.
+                </div>
+            </div>
+
+            <div class="section-title">— Communication et Feedback —</div>
+
+            <div class="article">
+                <div class="article-number">5.5 — Points d'Étape</div>
+                <div class="article-content">
+                    Des points d'étape trimestriels sont organisés pour évaluer l'efficacité de la relation de mentorat et ajuster si nécessaire.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">5.6 — Feedback Mutuel</div>
+                <div class="article-content">
+                    Les deux parties échangent régulièrement du feedback sur la qualité et l'utilité des sessions de mentorat.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">5.7 — Célébration des Réussites</div>
+                <div class="article-content">
+                    Les accomplissements et progrès du mentoré sont reconnus et célébrés durant les sessions.
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 7: Signatures et Accord Final -->
+        <div class="page" id="page7">
+            <h2>Termes et Conditions Finales</h2>
+
+            <div class="article">
+                <div class="article-number">6.1 — Durée Initiale</div>
+                <div class="article-content">
+                    Ce contrat de mentorat est établi pour une durée initiale de 6 mois, renouvelable par accord mutuel.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">6.2 — Clause de Résiliation</div>
+                <div class="article-content">
+                    Chaque partie peut mettre fin à cette relation de mentorat à tout moment, moyennant un préavis de 2 semaines et une discussion franche sur les raisons de cette décision.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">6.3 — Transition de Fin</div>
+                <div class="article-content">
+                    En cas de fin de la relation de mentorat, une session finale est organisée pour faire le bilan, célébrer les progrès et discuter des prochaines étapes pour le mentoré.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">6.4 — Engagement Éthique</div>
+                <div class="article-content">
+                    Les deux parties s'engagent à maintenir les plus hauts standards éthiques tout au long de cette relation de mentorat.
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-number">6.5 — Non-Dépendance</div>
+                <div class="article-content">
+                    Le mentorat vise à développer l'autonomie du mentoré. Le mentor encourage l'indépendance et la prise de décision personnelle.
+                </div>
+            </div>
+
+            <div class="signature-section">
+                <div class="signature-line">
+                    <div class="signature-label">Signature du Mentor :</div>
+                    <div style="height: 60px; border-bottom: 2px dashed #d4af37; margin-top: 20px;"></div>
+                    <div style="margin-top: 10px; color: #8b0000;">Nom : ___________________________</div>
+                    <div style="margin-top: 10px; color: #8b0000;">Date : ___________________________</div>
+                </div>
+
+                <div class="signature-line">
+                    <div class="signature-label">Signature du Mentoré :</div>
+                    <div style="height: 60px; border-bottom: 2px dashed #d4af37; margin-top: 20px;"></div>
+                    <div style="margin-top: 10px; color: #8b0000;">Nom : ___________________________</div>
+                    <div style="margin-top: 10px; color: #8b0000;">Date : ___________________________</div>
+                </div>
+
+                <div class="date-info">
+                    Ce contrat de mentorat prend effet à compter de la date de signature par les deux parties.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">◄ Précédent</button>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Suivant ►</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 7;
+
+        function createParticles() {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(particle);
+            }
+        }
+
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            
+            if (newPage < 1 || newPage > totalPages) return;
+            
+            document.getElementById('page' + currentPage).classList.remove('active');
+            currentPage = newPage;
+            document.getElementById('page' + currentPage).classList.add('active');
+            
+            updateNavigation();
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+            document.getElementById('pageIndicator').textContent = `Page ${currentPage} / ${totalPages}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changePage(-1);
+            if (e.key === 'ArrowRight') changePage(1);
+        });
+
+        createParticles();
+        updateNavigation();
+    </script>
+</body>
+</html>
